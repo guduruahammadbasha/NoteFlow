@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NoteFlow - Notes Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-icon">✦</span>
+            <h2>NoteFlow</h2>
+        </div>
+
+        <p class="menu-heading">MENU</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="#dashboard" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#all-notes" class="nav-link">
+                <span>▤</span> All Notes
+            </a>
+
+            <a href="#create-note" class="nav-link">
+                <span>＋</span> Create Note
+            </a>
+
+            <a href="#all-notes" class="nav-link">
+                <span>📌</span> My Notes
+            </a>
+
+        </nav>
+
+        <p class="menu-heading">CATEGORIES</p>
+
+        <div class="category-list">
+            <div>🟣 Personal</div>
+            <div>🔵 College</div>
+            <div>🟢 Work</div>
+        </div>
+
+        <div class="sidebar-bottom">
+            <p>Stay organized.</p>
+            <small>One note at a time.</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div>
+                <h2>My Workspace</h2>
+                <p>Manage your thoughts and ideas.</p>
+            </div>
+
+            <button id="themeBtn" onclick="toggleDarkMode()">
+                🌙 Dark Mode
+            </button>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="dashboard">
+
+            <div class="welcome-section">
+                <div>
+                    <h1>Welcome to NoteFlow 👋</h1>
+                    <p>Your ideas, organized in one place.</p>
+                </div>
+
+                <a href="#create-note" class="new-note-btn">
+                    + Create New Note
+                </a>
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">📝</div>
+                    <div>
+                        <p>Total Notes</p>
+                        <h2 id="totalNotes">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">📌</div>
+                    <div>
+                        <p>Pinned Notes</p>
+                        <h2 id="pinnedNotes">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">📂</div>
+                    <div>
+                        <p>Categories</p>
+                        <h2>3</h2>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- CREATE NOTE FORM -->
+            <section id="create-note" class="form-section">
+
+                <div class="section-heading">
+                    <h2>Create a New Note</h2>
+                    <p>Capture your thoughts and important information.</p>
+                </div>
+
+                <div class="note-form">
+
+                    <input
+                        type="text"
+                        id="noteTitle"
+                        placeholder="Enter note title"
+                    >
+
+                    <textarea
+                        id="noteContent"
+                        placeholder="Write your note here..."
+                    ></textarea>
+
+                    <div class="form-row">
+
+                        <select id="noteCategory">
+                            <option value="Personal">Personal</option>
+                            <option value="College">College</option>
+                            <option value="Work">Work</option>
+                        </select>
+
+                        <div class="reminder-field">
+                            <label for="noteReminder">Set Reminder</label>
+                            <input
+                                type="datetime-local"
+                                id="noteReminder"
+                            >
+                        </div>
+
+                    </div>
+
+                    <button id="saveBtn" onclick="addNote()">
+                        + Add Note
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- SAVED NOTES -->
+            <section id="all-notes" class="notes-section">
+
+                <div class="section-heading">
+                    <h2>My Notes</h2>
+                    <p>All your saved notes in one place.</p>
+                </div>
+
+                <div class="notes-toolbar">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="🔍 Search your notes..."
+                        oninput="displayNotes()"
+                    >
+
+                    <select
+                        id="categoryFilter"
+                        onchange="displayNotes()"
+                    >
+                        <option value="All">All Categories</option>
+                        <option value="Personal">Personal</option>
+                        <option value="College">College</option>
+                        <option value="Work">Work</option>
+                    </select>
+
+                </div>
+
+                <div id="notesContainer"></div>
+
+            </section>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <p>© 2026 NoteFlow | Notes Management Application</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
